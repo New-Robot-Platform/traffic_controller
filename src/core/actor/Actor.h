@@ -6,12 +6,13 @@
 #include <utility>
 #include <vector>
 
+#include "core/commons/uint128.h"
 #include "core/task/TaskMgr.h"
 
 class Actor
 {
 public:
-    using ActorId = std::uint64_t;
+    using ActorId = uint128;  // Reserved for UUID format
     using ByteBuffer = std::vector<std::byte>;
 
     virtual ~Actor() = default;
