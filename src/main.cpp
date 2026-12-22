@@ -33,8 +33,8 @@ int main()
     auto& queue = TaskMgr::Instance(2);
 
     TestActor actor;
-    actor.Send(MakeBytes("hello"));
-    actor.Send(MakeBytes("world"));
+    actor.Post(MakeBytes("hello"));
+    actor.Post(MakeBytes("world"));
 
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
     queue.Shutdown();

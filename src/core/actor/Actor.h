@@ -24,14 +24,9 @@ public:
 
     ActorId GetId() const noexcept { return id_; }
 
-    void Send(ByteBuffer message)
+    void Post(ByteBuffer message)
     {
-        queue_.Post(
-            [this, message = std::move(message)]() mutable
-            {
-                this->Receive(std::move(message));
-            }
-        );
+        queue_.Post(&Actor::Receive, this, std::move(message));
     }
 
 protected:

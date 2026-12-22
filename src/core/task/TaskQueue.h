@@ -2,11 +2,11 @@
 
 #include <condition_variable>
 #include <deque>
-#include <future>
 #include <mutex>
 #include <stdexcept>
 #include <thread>
 #include <utility>
+#include <functional>
 
 class TaskQueue
 {
@@ -21,20 +21,20 @@ public:
         Stop();
     }
 
-    template <typename F>
-    void Post(F&& function)
+    template <typename F, typename... Args>
+    void Post(F&& function, Args&&... args)
     {
         {
             std::lock_guard lock(mutex_);
-
             if (stopping_)
             {
                 throw std::runtime_error("Lane is stopping");
             }
 
-            tasks_.emplace_back(std::forward<F>(function));
+            tasks_.emplace_back(
+                std::bind(std::forward<F>(function), std::forward<Args>(args)...)
+            );
         }
-
         cv_.notify_one();
     }
 
@@ -62,7 +62,7 @@ public:
     }
 
 private:
-    using Task = std::packaged_task<void()>;
+    using Task = std::function<void()>;
 
     void WorkerLoop()
     {

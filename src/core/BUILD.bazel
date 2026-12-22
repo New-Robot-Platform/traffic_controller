@@ -6,5 +6,6 @@ cc_library(
         "**/*.h",
     ]),
     includes = [".."],
+    linkopts = ["-latomic"],
     visibility = ["//visibility:public"],
 )
